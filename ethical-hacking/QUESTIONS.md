@@ -1,4 +1,4 @@
-# Ethical Hacking: Practical Assessment and Independent Practice
+# Ethical Hacking: Practice Questions
 
 Practice One | Prepared by Victor Akinode | Revised 6 December 2026
 
@@ -12,7 +12,7 @@ Supporting files: Questions 1, 4, 6 and 7 use the supplied synthetic evidence fi
 
 git clone https://github.com/practice-cybersecurity/practice-one.git
 
-cd practice-one/final-exam
+cd practice-one/ethical-hacking
 
 Each question tells you which folder to open. Questions 2, 3 and 5 use your own lab machines (DVWA and Metasploitable 2) and the free PortSwigger Web Security Academy, so they need no files.
 

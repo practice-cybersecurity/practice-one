@@ -6,10 +6,10 @@ Open practice materials for independent learners, study groups and instructor-le
 
 | Exercise | Start here | Environment |
 | --- | --- | --- |
-| Ethical hacking: Kestrel Microfinance Bank | [Questions](final-exam/QUESTIONS.md) and [supporting files](final-exam/README.md) | Static evidence, your isolated DVWA/Metasploitable 2 labs, and assigned PortSwigger Academy labs |
+| Ethical hacking: Kestrel Microfinance Bank | [Practice questions](ethical-hacking/QUESTIONS.md) and [supporting files](ethical-hacking/README.md) | Static evidence, your isolated DVWA/Metasploitable 2 labs, and assigned PortSwigger Academy labs |
 | SQL and e-commerce data analysis | [SQL questions](questions/Readme.md) | The local PostgreSQL service below |
 
-The PostgreSQL container is only for the SQL exercise. It does not create DVWA, Metasploitable, Splunk or a live Kestrel target. The `final-exam` directory name is retained so question links remain stable; its contents can also be used for self-study.
+The PostgreSQL container is only for the SQL exercise. It does not create DVWA, Metasploitable, Splunk or a live Kestrel target. The ethical-hacking directory contains the practice questions and their supporting evidence.
 
 ## Get the materials
 
@@ -62,6 +62,6 @@ The reset deletes this Compose project's database volume. Export anything you ne
 
 Independent learners can work at their own pace and keep their answers locally. For a SQL submission, fork this repository, create your own `submission` branch, and open a pull request against your own fork's `main` branch. Do not submit answers to this public repository unless explicitly requested.
 
-For ethical hacking, follow the report structure and assessment options in [the question paper](final-exam/QUESTIONS.md). An instructor may set a deadline and submission channel; neither is required for self-study.
+For ethical hacking, follow the report structure and assessment options in [the practice questions](ethical-hacking/QUESTIONS.md). An instructor may set a deadline and submission channel; neither is required for self-study.
 
 The existing `submission` branch is a historical worked SQL attempt, not a verified answer key. Use `main` for the starter exercise. Existing contributor attribution is preserved.
