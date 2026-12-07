@@ -1,60 +1,19 @@
+-- SQL practice starter. Complete the TODOs before initializing a fresh volume.
+CREATE SCHEMA IF NOT EXISTS practice;
 
--- Create schema
-CREATE SCHEMA IF NOT EXISTS ALT_SCHOOL;
-
-
--- create and populate tables
-create table if not exists ALT_SCHOOL.PRODUCTS
-(
-    id  serial primary key,
-    name varchar not null,
-    price numeric(10, 2) not null
+CREATE TABLE IF NOT EXISTS practice.products (
+    id serial PRIMARY KEY,
+    name varchar NOT NULL,
+    price numeric(10, 2) NOT NULL
 );
 
-
-COPY ALT_SCHOOL.PRODUCTS (id, name, price)
+COPY practice.products (id, name, price)
 FROM '/data/products.csv' DELIMITER ',' CSV HEADER;
 
--- setup customers table following the example above
-
--- TODO: Provide the DDL statment to create this table ALT_SCHOOL.CUSTOMERS
-
--- TODO: provide the command to copy the customers data in the /data folder into ALT_SCHOOL.CUSTOMERS
-
-
-
--- TODO: complete the table DDL statement
-create table if not exists ALT_SCHOOL.ORDERS
-(
-    order_id uuid not null primary key,
-    -- provide the other fields
-);
-
-
--- provide the command to copy orders data into POSTGRES
-
-
-create table if not exists ALT_SCHOOL.LINE_ITEMS
-(
-    line_item_id serial primary key,
-    -- provide the remaining fields
-);
-
-
--- provide the command to copy ALT_SCHOOL.LINE_ITEMS data into POSTGRES
-
-
--- setup the events table following the examle provided
-create table if not exists ALT_SCHOOL.EVENTS
-(
-    -- TODO: PROVIDE THE FIELDS
-);
-
--- TODO: provide the command to copy ALT_SCHOOL.EVENTS data into POSTGRES
-
-
-
-
-
-
-
+-- TODO: Define practice.customers using data/customers.csv and the diagram.
+-- TODO: COPY the customer rows from /data/customers.csv with CSV HEADER.
+-- TODO: Define practice.orders and load /data/orders.csv.
+-- TODO: Define practice.line_items and load /data/line_items.csv.
+-- TODO: Define practice.events and load /data/events.csv.
+-- Do not add foreign-key constraints for this exercise.
+-- The uncompleted starter deliberately loads only products and remains valid SQL.

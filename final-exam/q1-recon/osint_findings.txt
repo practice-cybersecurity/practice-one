@@ -26,5 +26,5 @@ f.yusuf@kestrel-mfb.example
   listing the Wi-Fi network names Kestrel-Staff and Kestrel-Guest.
 - Shodan record for 203.0.113.43 (vpn) shows a login page titled "SSL VPN Portal".
 
-NOTE FOR LEARNERS: every name, domain and IP address in this file is fictional and uses ranges
-reserved for documentation. Do not look them up, scan them or try to contact them.
+NOTE FOR LEARNERS: all evidence is synthetic. Domains use .example; public IPs use documentation
+ranges, and internal addresses use private lab space. Do not look them up, scan them or try to contact them.

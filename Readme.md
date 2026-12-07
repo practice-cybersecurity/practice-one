@@ -1,58 +1,67 @@
-# Alt school Exams
+# Practice One
 
-An e-commerce startup has been kind enough to provide us with event level data around orders and customers on their platform, you've been tasked with analyzing the events data to help them answer a few questions. Kindly read through and thoroughly follow the instructions provided in this document and the readme file in the `questions` Folder.
+Open practice materials for independent learners, study groups and instructor-led assessments. No enrolment with a particular school is required.
 
-The questions folder has an `answers.sql` file where you're expected to provide the answer to questions in part 2 of the assessment.
+## Choose an exercise
 
-Note that you are to first use the information in the table schema diagram to create additional tables to the products table to load your data into Postgres.
+| Exercise | Start here | Environment |
+| --- | --- | --- |
+| Ethical hacking: Kestrel Microfinance Bank | [Questions](final-exam/QUESTIONS.md) and [supporting files](final-exam/README.md) | Static evidence, your isolated DVWA/Metasploitable 2 labs, and assigned PortSwigger Academy labs |
+| SQL and e-commerce data analysis | [SQL questions](questions/Readme.md) | The local PostgreSQL service below |
 
-you have been provided with a Docker compose file (WHICH YOU SHOULD NOT MODIFY!!), simply update the `infra_setup/init.sql` and you should be ready to explore the data.
+The PostgreSQL container is only for the SQL exercise. It does not create DVWA, Metasploitable, Splunk or a live Kestrel target. The `final-exam` directory name is retained so question links remain stable; its contents can also be used for self-study.
 
-The data in this assessment primarily captures event grain data around activitites carried out by customers visiting an e-commerce website. The flow is as follows:
-
-1. customer visits the website
-2. customers adds items to their carts
-3. customers can also optionally remove items from their carts
-4. customers can choose to checkout or abandon their carts
-
-
-![image](assets/flow.png)
-
-
-## A possible twist?
-A fair bit of warning is to consider the events table as the most reliable single source of truth. Depending on how you look at data in the event's table you should be able to link it to orders and line items. a known technical error that wasn't fixed by engineering before delivering this dataset to you is the checkout timestamp in the orders table. 
-
-You should rely primarily on the events data to work out actual checkouts vs. what was abandoned.
-
-![image](assets/relationships.png)
-
-DO NOT CREATE EXPLICIT RELATIONSHIP CONSTRAINTS BETWEEN TABLES WHEN YOU CREATE THEM!! 
-
-for example, if you have two table customers and orders where orders have a customer_id simply create the table tables without trying to enforce the foreign key relationship in you DDL statement!
-
-## How to spin up the server
-
-simply run `docker-compose up` in the project root folder and it should start the postgres service and then you can connect to the database via DBEAVER using this credential:
+## Get the materials
 
 ```bash
-POSTGRES_USER: alt_school_user
-POSTGRES_PASSWORD: secretPassw0rd
-POSTGRES_DB: alt_school_db
-POSTGRES_PORT: 5434
-POSTGRES_HOST: localhost
+git clone https://github.com/practice-cybersecurity/practice-one.git
+cd practice-one
 ```
 
-## Managing state file
+## SQL practice scenario
 
-when you start docker compose a folder `pg_data` will be created in you project root folder, if you ever want to clear state information, simply kill your docker-compose service and delete the file, this will allow docker re-create postgres from scratch again and reload your data in the `./data` folder.
+Analyse fictional e-commerce customer activity: visiting, adding or removing cart items, checking out and abandoning carts. Use the events as the source of truth for successful checkouts; order checkout timestamps may be unreliable.
 
+![Customer activity flow](assets/flow.png)
+![Table relationships](assets/relationships.png)
 
-## How to submit:
+Complete `infra_setup/init.sql` using the CSV headers and relationship diagram, then write your queries in `questions/answers.sql`. The starter loads only products; completing the other tables and imports is part of the exercise. Do not enforce foreign-key constraints for this deliberately imperfect practice dataset.
 
-1. Fork this github repo
-2. pull your forked version of the repo locally into your laptop using git clone
-3. create a branch named submission
-4. write SQL statements in `questions/answers.sql` to answer the questions in part two of this assessment
-5. open a pull request against **your own main branch** 
-6. in your pull request provide a detailed description of what you have done
-7. submit a URL to your pull request in the assessment form 
+## Start the SQL environment
+
+Install Docker with Docker Compose, complete the starter SQL, and run these commands from the repository root:
+
+```bash
+docker compose up -d
+docker compose logs postgres
+```
+
+Connect using DBeaver or another PostgreSQL client:
+
+| Setting | Value |
+| --- | --- |
+| Host | `127.0.0.1` |
+| Port | `5434` |
+| Database | `practice_lab` |
+| Username | `practice_user` |
+| Password | `practice-local-only` |
+| Schema | `practice` |
+
+These published credentials are for the disposable local lab only. The port binds to loopback, and the database uses an internal Docker network. Do not expose this service to the internet. PostgreSQL 15 is used explicitly rather than a moving `latest` tag.
+
+Initialization SQL runs only when the database volume is empty. Stop without deleting data using `docker compose down`. If you intentionally want to discard this lab's database and reload your revised initialization file, run:
+
+```bash
+docker compose down --volumes
+docker compose up -d
+```
+
+The reset deletes this Compose project's database volume. Export anything you need first. The old `pg_data` directory is not used or migrated automatically; the new lab uses the `practice_data` named volume.
+
+## Practice and assessment
+
+Independent learners can work at their own pace and keep their answers locally. For a SQL submission, fork this repository, create your own `submission` branch, and open a pull request against your own fork's `main` branch. Do not submit answers to this public repository unless explicitly requested.
+
+For ethical hacking, follow the report structure and assessment options in [the question paper](final-exam/QUESTIONS.md). An instructor may set a deadline and submission channel; neither is required for self-study.
+
+The existing `submission` branch is a historical worked SQL attempt, not a verified answer key. Use `main` for the starter exercise. Existing contributor attribution is preserved.
