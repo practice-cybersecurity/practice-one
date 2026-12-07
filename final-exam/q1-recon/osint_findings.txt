@@ -1,0 +1,30 @@
+OSINT collection for kestrel-mfb.example (Kestrel Microfinance Bank, Lagos)
+Collected: 28 November 2026, passive sources only (certificate transparency, search engines, DNS)
+
+== Subdomains found (amass / crt.sh) ==
+www.kestrel-mfb.example        203.0.113.40
+portal.kestrel-mfb.example     203.0.113.41
+mail.kestrel-mfb.example       203.0.113.42
+vpn.kestrel-mfb.example        203.0.113.43
+dev-portal.kestrel-mfb.example 203.0.113.44
+staging-api.kestrel-mfb.example 203.0.113.45
+backup.kestrel-mfb.example     203.0.113.46
+
+== Email addresses found (theHarvester) ==
+info@kestrel-mfb.example
+careers@kestrel-mfb.example
+t.adebayo@kestrel-mfb.example
+n.okonkwo@kestrel-mfb.example
+it.support@kestrel-mfb.example
+f.yusuf@kestrel-mfb.example
+
+== Other public information ==
+- LinkedIn: 3 job adverts for "Laravel/PHP developer" and "Linux administrator (Apache, MySQL)".
+- A public GitHub repository "kestrel-portal-old" (archived) contains a file named .env.example
+  with the line DB_HOST=10.20.0.10 and DB_USER=portal_app (no password value present).
+- Google search "site:kestrel-mfb.example filetype:pdf" returned an internal IT policy PDF
+  listing the Wi-Fi network names Kestrel-Staff and Kestrel-Guest.
+- Shodan record for 203.0.113.43 (vpn) shows a login page titled "SSL VPN Portal".
+
+NOTE FOR LEARNERS: every name, domain and IP address in this file is fictional and uses ranges
+reserved for documentation. Do not look them up, scan them or try to contact them.

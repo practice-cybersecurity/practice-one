@@ -1,0 +1,70 @@
+2026-12-01 01:12:05 event=auth_failure user=j.okafor src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:12:21 event=auth_failure user=s.ojo src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:12:36 event=auth_failure user=test src_ip=203.0.113.77 country=NL reason=unknown_user
+2026-12-01 01:12:54 event=auth_failure user=c.eze src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:13:10 event=auth_failure user=helpdesk src_ip=203.0.113.77 country=NL reason=unknown_user
+2026-12-01 01:13:25 event=auth_failure user=administrator src_ip=203.0.113.77 country=NL reason=unknown_user
+2026-12-01 01:13:40 event=auth_failure user=o.balogun src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:14:03 event=auth_failure user=e.osei src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:14:17 event=auth_failure user=f.yusuf src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:14:31 event=auth_failure user=p.akande src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:14:55 event=auth_failure user=y.musa src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:15:15 event=auth_failure user=m.danjuma src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:15:37 event=auth_failure user=b.adeleke src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:15:51 event=auth_failure user=g.nwosu src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:16:09 event=auth_failure user=r.ibrahim src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:16:30 event=auth_failure user=a.bello src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:16:49 event=auth_failure user=backup src_ip=203.0.113.77 country=NL reason=unknown_user
+2026-12-01 01:17:13 event=auth_failure user=t.adebayo src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:17:37 event=auth_failure user=k.mensah src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:17:59 event=auth_failure user=admin src_ip=203.0.113.77 country=NL reason=unknown_user
+2026-12-01 01:18:19 event=auth_failure user=h.sule src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:18:33 event=auth_failure user=w.ajayi src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:18:48 event=auth_failure user=l.obi src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:19:03 event=auth_failure user=d.asante src_ip=203.0.113.77 country=NL reason=bad_password
+2026-12-01 01:19:20 event=auth_success user=n.okonkwo src_ip=203.0.113.77 country=NL assigned_ip=10.30.0.57 mfa=none
+2026-12-01 01:58:30 event=session_end user=n.okonkwo src_ip=203.0.113.77 assigned_ip=10.30.0.57
+2026-12-01 07:35:00 event=auth_success user=s.ojo src_ip=192.0.2.18 country=NG assigned_ip=10.30.0.108 mfa=none
+2026-12-01 07:35:00 event=auth_success user=d.asante src_ip=192.0.2.26 country=NG assigned_ip=10.30.0.116 mfa=none
+2026-12-01 07:39:00 event=auth_failure user=y.musa src_ip=192.0.2.27 country=NG reason=bad_password
+2026-12-01 07:39:14 event=auth_success user=y.musa src_ip=192.0.2.27 country=NG assigned_ip=10.30.0.117 mfa=none
+2026-12-01 07:40:00 event=auth_success user=j.okafor src_ip=192.0.2.28 country=NG assigned_ip=10.30.0.118 mfa=none
+2026-12-01 07:42:00 event=auth_failure user=g.nwosu src_ip=192.0.2.23 country=NG reason=bad_password
+2026-12-01 07:42:10 event=auth_success user=g.nwosu src_ip=192.0.2.23 country=NG assigned_ip=10.30.0.113 mfa=none
+2026-12-01 07:46:00 event=auth_failure user=o.balogun src_ip=192.0.2.15 country=NG reason=bad_password
+2026-12-01 07:46:38 event=auth_success user=o.balogun src_ip=192.0.2.15 country=NG assigned_ip=10.30.0.105 mfa=none
+2026-12-01 07:57:00 event=auth_success user=p.akande src_ip=192.0.2.24 country=NG assigned_ip=10.30.0.114 mfa=none
+2026-12-01 08:01:00 event=auth_success user=c.eze src_ip=192.0.2.16 country=NG assigned_ip=10.30.0.106 mfa=none
+2026-12-01 08:19:00 event=auth_success user=h.sule src_ip=192.0.2.22 country=NG assigned_ip=10.30.0.112 mfa=none
+2026-12-01 08:24:00 event=auth_success user=a.bello src_ip=192.0.2.13 country=NG assigned_ip=10.30.0.103 mfa=none
+2026-12-01 08:39:00 event=auth_success user=l.obi src_ip=192.0.2.25 country=NG assigned_ip=10.30.0.115 mfa=none
+2026-12-01 08:46:00 event=auth_success user=n.okonkwo src_ip=192.0.2.11 country=NG assigned_ip=10.30.0.101 mfa=none
+2026-12-01 08:54:00 event=auth_success user=r.ibrahim src_ip=192.0.2.19 country=NG assigned_ip=10.30.0.109 mfa=none
+2026-12-01 08:55:00 event=auth_success user=e.osei src_ip=192.0.2.20 country=NG assigned_ip=10.30.0.110 mfa=none
+2026-12-01 09:04:00 event=auth_success user=m.danjuma src_ip=192.0.2.17 country=NG assigned_ip=10.30.0.107 mfa=none
+2026-12-01 09:05:00 event=auth_success user=t.adebayo src_ip=192.0.2.10 country=NG assigned_ip=10.30.0.100 mfa=none
+2026-12-01 09:07:00 event=auth_success user=f.yusuf src_ip=192.0.2.12 country=NG assigned_ip=10.30.0.102 mfa=none
+2026-12-01 09:18:00 event=auth_failure user=k.mensah src_ip=192.0.2.14 country=NG reason=bad_password
+2026-12-01 09:18:09 event=auth_success user=k.mensah src_ip=192.0.2.14 country=NG assigned_ip=10.30.0.104 mfa=none
+2026-12-01 09:22:00 event=auth_success user=b.adeleke src_ip=192.0.2.21 country=NG assigned_ip=10.30.0.111 mfa=none
+2026-12-01 09:22:00 event=auth_success user=w.ajayi src_ip=192.0.2.29 country=NG assigned_ip=10.30.0.119 mfa=none
+2026-12-01 14:02:00 event=session_end user=c.eze src_ip=192.0.2.16 assigned_ip=10.30.0.106
+2026-12-01 14:08:10 event=session_end user=g.nwosu src_ip=192.0.2.23 assigned_ip=10.30.0.113
+2026-12-01 14:51:00 event=session_end user=p.akande src_ip=192.0.2.24 assigned_ip=10.30.0.114
+2026-12-01 15:22:00 event=session_end user=h.sule src_ip=192.0.2.22 assigned_ip=10.30.0.112
+2026-12-01 15:29:14 event=session_end user=y.musa src_ip=192.0.2.27 assigned_ip=10.30.0.117
+2026-12-01 15:36:00 event=session_end user=m.danjuma src_ip=192.0.2.17 assigned_ip=10.30.0.107
+2026-12-01 15:58:00 event=session_end user=e.osei src_ip=192.0.2.20 assigned_ip=10.30.0.110
+2026-12-01 16:02:00 event=session_end user=j.okafor src_ip=192.0.2.28 assigned_ip=10.30.0.118
+2026-12-01 16:27:09 event=session_end user=k.mensah src_ip=192.0.2.14 assigned_ip=10.30.0.104
+2026-12-01 16:32:00 event=session_end user=t.adebayo src_ip=192.0.2.10 assigned_ip=10.30.0.100
+2026-12-01 16:35:00 event=session_end user=n.okonkwo src_ip=192.0.2.11 assigned_ip=10.30.0.101
+2026-12-01 16:47:00 event=session_end user=f.yusuf src_ip=192.0.2.12 assigned_ip=10.30.0.102
+2026-12-01 17:01:00 event=session_end user=b.adeleke src_ip=192.0.2.21 assigned_ip=10.30.0.111
+2026-12-01 17:09:38 event=session_end user=o.balogun src_ip=192.0.2.15 assigned_ip=10.30.0.105
+2026-12-01 17:12:00 event=session_end user=d.asante src_ip=192.0.2.26 assigned_ip=10.30.0.116
+2026-12-01 17:13:00 event=session_end user=s.ojo src_ip=192.0.2.18 assigned_ip=10.30.0.108
+2026-12-01 17:48:00 event=session_end user=r.ibrahim src_ip=192.0.2.19 assigned_ip=10.30.0.109
+2026-12-01 18:09:00 event=session_end user=a.bello src_ip=192.0.2.13 assigned_ip=10.30.0.103
+2026-12-01 18:29:00 event=session_end user=l.obi src_ip=192.0.2.25 assigned_ip=10.30.0.115
+2026-12-01 18:44:00 event=session_end user=w.ajayi src_ip=192.0.2.29 assigned_ip=10.30.0.119
