@@ -1,0 +1,69 @@
+# Nmap 7.94SVN scan initiated Mon Nov 30 10:14:02 2026 as: nmap -sC -sV -p- -oA nmap_internal_scan 10.20.0.10 10.20.0.15 10.20.0.20
+Nmap scan report for web01.kestrel-mfb.example (10.20.0.10)
+Host is up (0.00041s latency).
+Not shown: 65531 closed tcp ports (reset)
+PORT     STATE SERVICE  VERSION
+22/tcp   open  ssh      OpenSSH 7.2p2 Ubuntu 4ubuntu2.10 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey:
+|   2048 5b:3c:1e:8a:44:91:0d:72:ab:6e:2f:19:c4:7d:88:01 (RSA)
+|   256 a1:44:0c:93:7e:52:1b:f0:cd:22:6a:3e:91:47:b8:20 (ECDSA)
+|_  256 2c:9e:71:05:bb:3d:46:e8:11:c0:7a:94:5f:62:da:33 (ED25519)
+80/tcp   open  http     Apache httpd 2.4.49 ((Unix))
+|_http-title: Kestrel MFB | Customer Portal
+|_http-server-header: Apache/2.4.49 (Unix)
+| http-methods:
+|_  Potentially risky methods: TRACE
+443/tcp  open  ssl/http Apache httpd 2.4.49 ((Unix))
+| ssl-cert: Subject: commonName=portal.kestrel-mfb.example
+| Not valid before: 2024-03-02T00:00:00
+|_Not valid after:  2025-03-02T23:59:59
+|_http-server-header: Apache/2.4.49 (Unix)
+3306/tcp open  mysql    MySQL 5.5.62
+| mysql-info:
+|   Protocol: 10
+|   Version: 5.5.62
+|   Thread ID: 18
+|_  Auth Plugin Name: mysql_native_password
+
+Nmap scan report for files01.kestrel-mfb.example (10.20.0.15)
+Host is up (0.00052s latency).
+Not shown: 65530 closed tcp ports (reset)
+PORT     STATE SERVICE     VERSION
+21/tcp   open  ftp         vsftpd 2.3.4
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_-rw-r--r--    1 0        0           18244 Nov 12 09:30 staff_contacts_2026.xlsx
+22/tcp   open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+139/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: KESTREL)
+445/tcp  open  netbios-ssn Samba smbd 3.0.20-Debian (workgroup: KESTREL)
+2049/tcp open  nfs         2-4 (RPC #100003)
+Host script results:
+| smb-security-mode:
+|   account_used: guest
+|   authentication_level: user
+|   challenge_response: supported
+|_  message_signing: disabled (dangerous, but default)
+|_smb2-time: Protocol negotiation failed (SMB2)
+
+Nmap scan report for fin-ws07.kestrel-mfb.example (10.20.0.20)
+Host is up (0.00063s latency).
+Not shown: 65530 filtered tcp ports (no-response)
+PORT     STATE SERVICE       VERSION
+135/tcp  open  msrpc         Microsoft Windows RPC
+139/tcp  open  netbios-ssn   Microsoft Windows netbios-ssn
+445/tcp  open  microsoft-ds?
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+| rdp-ntlm-info:
+|   Target_Name: KESTREL
+|   NetBIOS_Computer_Name: FIN-WS07
+|   DNS_Domain_Name: kestrel-mfb.example
+|_  Product_Version: 10.0.19045
+5985/tcp open  http          Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+|_http-title: Not Found
+Host script results:
+| smb2-security-mode:
+|   3:1:1:
+|_    Message signing enabled but not required
+Service Info: OSs: Unix, Linux, Windows; CPE: cpe:/o:linux:linux_kernel, cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Mon Nov 30 10:31:47 2026 -- 3 IP addresses (3 hosts up) scanned in 1065.12 seconds

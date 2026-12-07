@@ -1,0 +1,127 @@
+===== Request 1  (2026-11-30 11:02:10 WAT) =====
+POST /api/v1/auth/login HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Content-Type: application/json
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+{"phone":"+2348030001042","pin":"****"}
+----- Response 1 -----
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"status": "success", "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88", "token_type": "Bearer", "expires_in": 31536000}
+
+===== Request 2  (2026-11-30 11:02:14 WAT) =====
+GET /api/v1/accounts/1042/statement?month=2026-11 HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+----- Response 2 -----
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"account_id": 1042, "owner": "Ada Nwankwo", "balance_ngn": 184250.75, "transactions": [{"date": "2026-11-03", "desc": "POS purchase", "amount": -12500.0}, {"date": "2026-11-15", "desc": "Salary credit", "amount": 210000.0}]}
+
+===== Request 3  (2026-11-30 11:03:41 WAT) =====
+GET /api/v1/accounts/1043/statement?month=2026-11 HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+----- Response 3 -----
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"account_id": 1043, "owner": "Musa Danjuma", "balance_ngn": 2915400.0, "transactions": [{"date": "2026-11-07", "desc": "Transfer in", "amount": 1500000.0}, {"date": "2026-11-21", "desc": "Loan repayment", "amount": -320000.0}]}
+
+===== Request 4  (2026-11-30 11:03:58 WAT) =====
+GET /api/v1/accounts/1044/statement?month=2026-11 HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+----- Response 4 -----
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"account_id": 1044, "owner": "Chioma Eze", "balance_ngn": 47810.2, "transactions": [{"date": "2026-11-11", "desc": "Airtime", "amount": -2000.0}]}
+
+===== Request 5  (2026-11-30 11:05:02 WAT) =====
+GET /api/v1/admin/users?page=1 HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+----- Response 5 -----
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": "insufficient role"}
+
+===== Request 6  (2026-11-30 11:06:00 WAT) =====
+POST /api/v1/auth/verify-otp HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+{"account_id": 1042, "otp": "100042"}
+----- Response 6 -----
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": "invalid otp", "attempts_remaining": "unlimited"}
+
+===== Request 7  (2026-11-30 11:06:02 WAT) =====
+POST /api/v1/auth/verify-otp HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+{"account_id": 1042, "otp": "100049"}
+----- Response 7 -----
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": "invalid otp", "attempts_remaining": "unlimited"}
+
+===== Request 8  (2026-11-30 11:06:04 WAT) =====
+POST /api/v1/auth/verify-otp HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+{"account_id": 1042, "otp": "100056"}
+----- Response 8 -----
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": "invalid otp", "attempts_remaining": "unlimited"}
+
+===== Request 9  (2026-11-30 11:06:06 WAT) =====
+POST /api/v1/auth/verify-otp HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+{"account_id": 1042, "otp": "100063"}
+----- Response 9 -----
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": "invalid otp", "attempts_remaining": "unlimited"}
+
+===== Request 10  (2026-11-30 11:06:08 WAT) =====
+POST /api/v1/auth/verify-otp HTTP/1.1
+Host: staging-api.kestrel-mfb.example
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQyIiwibmFtZSI6IkFkYSBOd2Fua3dvIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk2MDMyOTMwLCJleHAiOjE4Mjc1Njg5MzB9.uToQg4rVDtD5Q40zgkLqQIF_dRFOZv8LPxR9KKsxz88
+User-Agent: KestrelPay/3.4.1 (Android 14)
+
+{"account_id": 1042, "otp": "100070"}
+----- Response 10 -----
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": "invalid otp", "attempts_remaining": "unlimited"}
+
+[... requests 11 to 54 omitted: 44 more POST /api/v1/auth/verify-otp attempts, one every 2 seconds, all 401, none blocked ...]

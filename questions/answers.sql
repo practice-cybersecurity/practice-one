@@ -12,11 +12,11 @@ SELECT
     p.name AS product_name,
     COUNT(*) AS num_times_in_successful_orders
 FROM
-    ALT_SCHOOL.LINE_ITEMS li
+    practice.LINE_ITEMS li
 JOIN
-    ALT_SCHOOL.ORDERS o ON li.order_id = o.order_id
+    practice.ORDERS o ON li.order_id = o.order_id
 JOIN
-    ALT_SCHOOL.PRODUCTS p ON li.item_id = p.id
+    practice.PRODUCTS p ON li.item_id = p.id
 WHERE
     o.status = 'success'
 GROUP BY
@@ -50,13 +50,13 @@ SELECT
     c.location,
     SUM(p.price) AS total_spend
 FROM
-    ALT_SCHOOL.ORDERS o
+    practice.ORDERS o
 JOIN
-    ALT_SCHOOL.CUSTOMERS c ON o.customer_id = c.customer_id
+    practice.CUSTOMERS c ON o.customer_id = c.customer_id
 JOIN
-    ALT_SCHOOL.LINE_ITEMS li ON o.order_id = li.order_id
+    practice.LINE_ITEMS li ON o.order_id = li.order_id
 JOIN
-    ALT_SCHOOL.PRODUCTS p ON li.item_id = p.id
+    practice.PRODUCTS p ON li.item_id = p.id
 GROUP BY
     c.customer_id, c.location
 ORDER BY
@@ -78,9 +78,9 @@ SELECT
     c.location,
     COUNT(*) AS checkout_count
 FROM
-    ALT_SCHOOL.EVENTS e
+    practice.EVENTS e
 JOIN
-    ALT_SCHOOL.CUSTOMERS c ON e.customer_id = c.customer_id
+    practice.CUSTOMERS c ON e.customer_id = c.customer_id
 WHERE
     e.event_data ->> 'status' = 'success' 
     c.location
@@ -102,7 +102,7 @@ LIMIT 1;
 
 WITH abandoned_carts AS (
     SELECT DISTINCT customer_id
-    FROM ALT_SCHOOL.EVENTS
+    FROM practice.EVENTS
     WHERE event_data ->> 'status' = 'failed'
 ),
 events_before_abandonment AS (
@@ -110,7 +110,7 @@ events_before_abandonment AS (
         e.customer_id,
         COUNT(*) AS num_events
     FROM
-        ALT_SCHOOL.EVENTS e
+        practice.EVENTS e
     JOIN
         abandoned_carts ac ON e.customer_id = ac.customer_id
     WHERE
@@ -118,7 +118,7 @@ events_before_abandonment AS (
         AND e.event_data ->> 'event_type' != 'checkout' 
         AND NOT EXISTS (
             SELECT 1
-            FROM ALT_SCHOOL.EVENTS e2
+            FROM practice.EVENTS e2
             WHERE e2.customer_id = e.customer_id
             AND e2.event_data ->> 'status' = 'success'
             AND e2.event_timestamp > e.event_timestamp
@@ -154,7 +154,7 @@ FROM
 --Here is the query below
 WITH completed_checkouts AS (
     SELECT DISTINCT customer_id
-    FROM ALT_SCHOOL.EVENTS
+    FROM practice.EVENTS
     WHERE event_data ->> 'status' = 'success'
 ),
 customer_visits AS (
@@ -162,7 +162,7 @@ customer_visits AS (
         e.customer_id,
         COUNT(*) AS num_visits
     FROM
-        ALT_SCHOOL.EVENTS e
+        practice.EVENTS e
     JOIN
         completed_checkouts cc ON e.customer_id = cc.customer_id
     WHERE

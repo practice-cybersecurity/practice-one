@@ -1,18 +1,24 @@
-version: '3'
+name: practice-one
 
 services:
   postgres:
-    image: postgres:latest
+    image: postgres:15-alpine
     environment:
-      POSTGRES_USER: alt_school_user
-      POSTGRES_PASSWORD: secretPassw0rd
-      POSTGRES_DB: alt_school_db
+      POSTGRES_USER: practice_user
+      POSTGRES_PASSWORD: practice-local-only
+      POSTGRES_DB: practice_lab
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
-      - ./pg_data:/var/lib/postgresql/data
-      - ./data:/data
-      - ./infra_setup/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - practice_data:/var/lib/postgresql/data
+      - ./data:/data:ro
+      - ./infra_setup/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - practice_internal
 
 volumes:
-  postgres_data:
+  practice_data:
+
+networks:
+  practice_internal:
+    internal: true
