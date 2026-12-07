@@ -1,14 +1,14 @@
-# Ethical Hacking: Assessment and Practice Files
+# Ethical Hacking: Practice Questions and Supporting Files
 
 Use these materials for independent practice, a study group or an instructor-led assessment. Kestrel Microfinance Bank is fictional. The evidence is synthetic: `.example` domains, documentation public IP ranges and private lab IP addresses are illustrative, not live targets.
 
 ## Start here
 
-Read the complete [question paper](QUESTIONS.md). It contains seven questions, a self-contained reporting template, prerequisites and scope. For a marked assessment answer any four, 25 marks each; for self-study choose any or all seven. No school affiliation or previous weekly lesson is required.
+Read the complete [practice questions](QUESTIONS.md). It contains seven questions, a self-contained reporting template, prerequisites and scope. For a marked assessment answer any four, 25 marks each; for self-study choose any or all seven. No school affiliation or previous weekly lesson is required.
 
 ```bash
 git clone https://github.com/practice-cybersecurity/practice-one.git
-cd practice-one/final-exam
+cd practice-one/ethical-hacking
 ```
 
 | Folder | Question |
